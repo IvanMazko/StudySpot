@@ -22,4 +22,14 @@
     <string name="no_seats">Мест нет</string>
     <string name="seat_available">Свободно</string>
     <string name="seat_occupied">Занято</string>
+    <string name="booking_next">Далее</string>
+    <string name="booking_confirmation_title">Подтверждение бронирования</string>
+    <string name="booking_seat">Место №%1$s</string>
+    <string name="booking_time">Время: %1$s</string>
+    <string name="booking_back">Назад</string>
+    <string name="booking_confirm">Забронировать</string>
+    <string name="booking_submitting">Бронируем…</string>
+    <string name="booking_success">Бронирование успешно создано</string>
+    <string name="booking_conflict">Не удалось создать бронирование. Место уже занято.</string>
+    <string name="booking_error">Не удалось создать бронирование.</string>
 </resources>
