@@ -289,6 +289,8 @@ class BookingProcessViewModelTest {
     }
 
     private class TestBookingRepository : BookingRepository {
+        override fun observeMyBookings() = error("Unexpected booking observation")
+
         var attempts = 0
             private set
         var onCreate: suspend (String, LocalDate, String) -> Unit = { _, _, _ -> }

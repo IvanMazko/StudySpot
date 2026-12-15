@@ -14,6 +14,7 @@ import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -70,6 +71,37 @@ class OfflineBookingRepositoryTest {
             val reopened = Room.databaseBuilder(context, StudySpotDatabase::class.java, name).build()
             try {
                 assertEquals(saved, reopened.bookingDao().getById(saved.id))
+                assertEquals(saved.id, OfflineBookingRepository(reopened, clock).observeMyBookings().first().single().id)
+            } finally {
+                reopened.close()
+            }
+        } finally {
+            context.deleteDatabase(name)
+        }
+    }
+
+    @Test
+    fun migratingSeededDatabaseKeepsOnlyPersonalBookingInMyBookings() = runTest {
+        val name = "old-offline-bookings-${UUID.randomUUID()}.db"
+        try {
+            val oldDb = Room.databaseBuilder(context, StudySpotDatabase::class.java, name).build()
+            try {
+                DatabaseSeeder(oldDb, clock).seed()
+                OfflineBookingRepository(oldDb, clock).createBooking(seatId, bookingDate, timeSlotId)
+                val sqlite = oldDb.openHelper.writableDatabase
+                sqlite.execSQL("UPDATE bookings SET userId = 'demo-user'")
+                sqlite.version = 1
+            } finally {
+                oldDb.close()
+            }
+
+            val reopened = Room.databaseBuilder(context, StudySpotDatabase::class.java, name)
+                .addMigrations(StudySpotDatabase.MIGRATION_1_2)
+                .build()
+            try {
+                val bookings = OfflineBookingRepository(reopened, clock).observeMyBookings().first()
+                assertEquals(276L, bookings.single().id)
+                assertEquals(12, reopened.bookingDao().getForTimeSlot(today, timeSlotId).size)
             } finally {
                 reopened.close()
             }

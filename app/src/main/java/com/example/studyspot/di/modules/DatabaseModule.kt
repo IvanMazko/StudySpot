@@ -24,7 +24,7 @@ object DatabaseModule {
             context,
             StudySpotDatabase::class.java,
             "study_spot.db",
-        ).build()
+        ).addMigrations(StudySpotDatabase.MIGRATION_1_2).build()
 
     @Provides
     @Singleton
