@@ -12,6 +12,12 @@
     <string name="confirm_date">Выбрать</string>
     <string name="cancel">Отмена</string>
     <string name="hall_map">Карта зала</string>
+    <string name="my_bookings">Мои бронирования</string>
+    <string name="my_bookings_empty">У вас пока нет бронирований.</string>
+    <string name="my_bookings_error">Не удалось загрузить бронирования.</string>
+    <string name="booking_status_active">Активна</string>
+    <string name="booking_status_in_progress">Идёт</string>
+    <string name="booking_status_completed">Завершена</string>
     <string name="map_hint">Выберите свободное место. Большую карту можно перемещать свайпом.</string>
     <string name="seat_selected">Выбрано</string>
     <string name="seat_computer">С компьютером</string>

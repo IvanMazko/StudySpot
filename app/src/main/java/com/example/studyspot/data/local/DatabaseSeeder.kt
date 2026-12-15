@@ -23,6 +23,7 @@ class DatabaseSeeder @Inject constructor(
     private companion object {
         const val ROW_COUNT = 8
         const val COLUMN_COUNT = 7
+        const val OCCUPANCY_USER_ID = "demo-occupancy"
     }
 
     /** Call and await before the repository first reads the hall data. */
@@ -67,7 +68,7 @@ class DatabaseSeeder @Inject constructor(
                                 seatId = seat.id,
                                 date = today.plusDays(dayOffset.toLong()),
                                 timeSlotId = slot.id,
-                                userId = "demo-user",
+                                userId = OCCUPANCY_USER_ID,
                             ),
                         )
                     }

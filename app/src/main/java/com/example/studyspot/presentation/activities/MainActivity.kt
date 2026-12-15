@@ -5,14 +5,10 @@ import android.app.AlertDialog
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import com.example.studyspot.app.StudySpotApplication
-import com.example.studyspot.presentation.screens.seatmap.SeatMapRoute
+import com.example.studyspot.presentation.navigation.StudySpotNavigation
 import com.example.studyspot.presentation.theme.StudySpotTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CancellationException
@@ -44,10 +40,6 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun StudySpotApp() {
     StudySpotTheme {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            SeatMapRoute(
-                modifier = Modifier.padding(innerPadding)
-            )
-        }
+        StudySpotNavigation()
     }
 }

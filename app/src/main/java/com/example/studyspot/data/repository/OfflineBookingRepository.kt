@@ -4,6 +4,7 @@ import androidx.room.withTransaction
 import com.example.studyspot.data.local.StudySpotDatabase
 import com.example.studyspot.data.local.entity.BookingEntity
 import com.example.studyspot.domain.models.Booking
+import com.example.studyspot.domain.models.BookingDetails
 import com.example.studyspot.domain.repository.BookingConflictException
 import com.example.studyspot.domain.repository.BookingRepository
 import java.time.Clock
@@ -11,6 +12,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
 
 @Singleton
 class OfflineBookingRepository @Inject constructor(
@@ -19,6 +21,9 @@ class OfflineBookingRepository @Inject constructor(
 ) : BookingRepository {
 
     private val bookingDao = database.bookingDao()
+
+    override fun observeMyBookings(): Flow<List<BookingDetails>> =
+        bookingDao.observeForUser(Booking.DEMO_USER_ID)
 
     override suspend fun createBooking(
         seatId: String,
